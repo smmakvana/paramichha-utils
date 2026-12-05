@@ -4,21 +4,6 @@
 
 Dependency-free Java utilities shared by DataFactory and TestKit: deterministic seeds, naming, type inspection, token templates and argument guards.
 
-## The Paramichha libraries
-
-| Library | What it does | Maven coordinates |
-|---|---|---|
-| [paramichha-dev](https://github.com/smmakvana/paramichha-dev) | Parent POM: Java 21, shared versions, release setup | `com.paramichha:paramichha-dev` |
-| [paramichha-utils](https://github.com/smmakvana/paramichha-utils) | Dependency-free helpers: seeds, naming, token templates, guards | `com.paramichha:paramichha-utils` |
-| [datafactory-catalog](https://github.com/smmakvana/datafactory-catalog) | Test fixtures: 141 annotated classes in four styles, for testing DataFactory and TestKit | `com.paramichha:datafactory-catalog` (test scope) |
-| [DataFactory](https://github.com/smmakvana/paramichha-datafactory) | Generates valid and invalid test data from Jakarta validation annotations | `com.paramichha:datafactory` (test scope) |
-| [TestKit](https://github.com/smmakvana/paramichha-testkit) | Generates JUnit 5 tests for a class, using DataFactory for the data | `com.paramichha:testkit` |
-| [TestBuddy](https://github.com/smmakvana/paramichha-testbuddy) | IntelliJ IDEA plugin that runs TestKit from the IDE (Free and Pro) | JetBrains Marketplace |
-
-Dependencies flow downward: TestKit uses DataFactory, DataFactory and TestKit use utils, and the catalog is used only for testing.
-
----
-
 ## Install
 
 ```xml
@@ -30,8 +15,6 @@ Dependencies flow downward: TestKit uses DataFactory, DataFactory and TestKit us
 ```
 
 Requires Java 21 or later. **No runtime dependencies.**
-
----
 
 ## What's inside
 
@@ -64,8 +47,6 @@ this.email = DataValidation.email(email);
 DataValidation.min(1, quantity);
 ```
 
----
-
 ## Features
 
 - **Zero dependencies** — plain Java, Java 21 or later.
@@ -75,8 +56,6 @@ DataValidation.min(1, quantity);
 - **Guards that return their input** — validate and assign in one line, with messages that name the argument.
 - **Jakarta mirrors** — `DataValidation` and `Boundary` follow the semantics of `@NotNull`, `@NotBlank`,
   `@Size`, `@Min`/`@Max`, `@Email`, `@Pattern`, `@Past`/`@Future`, `@AssertTrue`/`@AssertFalse` and friends.
-
----
 
 ## Limitations
 
@@ -89,8 +68,6 @@ DataValidation.min(1, quantity);
 - **`Seeds.stableHash` is not a cryptographic hash** — use it for reproducible test data, not for security.
 - **`DataValidation` covers common rules only** — it's a convenience for constructors, not a replacement for a
   Jakarta Validation implementation; custom constraints, groups and cross-field rules aren't supported.
-
----
 
 ## Contributing
 
